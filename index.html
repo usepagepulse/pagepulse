@@ -4,175 +4,272 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PagePulse — Simple Auto-Refresh & Website Change Monitor for Chrome</title>
-  <meta name="description" content="Auto-refresh any Chrome tab on a smart timer and get instant keyword alerts, visual element monitoring, and Discord/Slack webhooks. Local-first, zero account required." />
   <style>
     :root {
       --bg: #070d1f;
-      --bg-elevated: #0d1633;
       --card: #111c42;
-      --card-border: rgba(148, 163, 184, 0.14);
+      --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
       --blue: #2563eb;
-      --blue-hover: #1d4ed8;
       --indigo: #4f46e5;
       --emerald: #10b981;
       --orange: #f97316;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 80% 0%, #172a6e 0%, var(--bg) 52%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 80% 0%, #172a6e 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-    /* Navbar */
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 13, 31, 0.82);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--card-border);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 13, 31, 0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: #fff;
-      text-decoration: none;
-    }
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.15s;
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; }
+    .brand-icon { width: 32px; height: 32px; border-radius: 8px; background: #2563eb; display: grid; place-items: center; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
     .nav-links a:hover { color: #fff; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      transition: all 0.15s ease;
-      cursor: pointer;
-      border: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      text-decoration: none; transition: 0.15s;
     }
-    .btn-primary {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-    }
-    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      border: 1px solid var(--card-border);
-    }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: rgba(255,255,255,0.07); color: #fff; border: 1px solid var(--border); }
 
-    /* Hero */
-    .hero { padding: 76px 0 64px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
+    .hero { padding: 72px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #34d399;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399; padding: 5px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
     }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
-    h1 {
-      font-size: clamp(2.2rem, 4vw, 3.25rem);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 1.12rem;
-      max-width: 540px;
-      margin-bottom: 28px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.12; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 530px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: var(--muted); }
     .check { color: var(--emerald); font-weight: 700; }
 
-    /* Mockup Card in Hero */
     .popup-preview {
-      background: #f8fafc;
-      color: #0f172a;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.12);
-      max-width: 360px;
-      margin: 0 auto;
+      background: #f8fafc; color: #0f172a; border-radius: 16px; padding: 18px;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.55); max-width: 350px; margin: 0 auto;
     }
-    .pp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .pp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .pp-title { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
     .pp-sub { font-size: 0.74rem; color: #64748b; display: block; font-weight: 400; }
-    .pp-upgrade {
-      background: var(--orange);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px
+    .pp-upgrade { background: var(--orange); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+    .pp-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+    .pp-timer { display: flex; justify-content: space-between; align-items: center; }
+    .pp-time { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .pp-meta { font-size: 0.75rem; color: #64748b; }
+    .pp-btn-sm { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; }
+    .pp-label { font-size: 0.68rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; }
+    .pp-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .pp-pill { text-align: center; padding: 6px 0; border-radius: 6px; font-size: 0.78rem; font-weight: 600; background: #f1f5f9; }
+    .pp-pill.active { background: var(--indigo); color: #fff; }
+    .pp-alert { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #065f46; }
+
+    section { padding: 56px 0; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 40px; }
+    .section-head h2 { font-size: 1.9rem; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 5px; margin-bottom: 10px; }
+    .tag-free { background: rgba(16,185,129,0.16); color: #34d399; }
+    .tag-pro { background: rgba(99,102,241,0.22); color: #a5b4fc; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 780px; margin: 0 auto; }
+    .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; }
+    .price-card.featured { border-color: #3b82f6; position: relative; }
+    .badge { position: absolute; top: -12px; right: 20px; background: var(--blue); color: #fff; font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .price-amt { font-size: 2.2rem; font-weight: 800; margin: 6px 0; }
+    .price-amt span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; margin: 18px 0 26px; flex-grow: 1; }
+    .price-list li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.92rem; color: #e2e8f0; }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0; margin-top: 32px; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 840px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 0 auto 24px; }
+      .hero-actions, .trust-row { justify-content: center; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><polyline points="21 3 21 8 16 8" />
+          </svg>
+        </span>
+        PagePulse
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-primary">Add to Chrome — Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill"><span class="dot"></span> Local-First Chrome Extension • No Account Needed</div>
+        <h1>Know the second any webpage changes.</h1>
+        <p>Auto-refresh tabs on a smart timer and get instant keyword alerts, point-and-click element tracking, and Discord or Slack pings—without bloated dashboards.</p>
+        <div class="hero-actions">
+          <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-primary">Install Free on Chrome Web Store</a>
+          <a href="#features" class="btn btn-secondary">See Features</a>
+        </div>
+        <div class="trust-row">
+          <span><span class="check">✓</span> Free keyword alerts</span>
+          <span><span class="check">✓</span> Active-tab permissions only</span>
+          <span><span class="check">✓</span> Light &amp; dark mode</span>
+        </div>
+      </div>
+
+      <div class="popup-preview">
+        <div class="pp-top">
+          <div class="pp-title">
+            <span class="brand-icon" style="width:26px;height:26px;border-radius:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><polyline points="21 3 21 8 16 8" />
+              </svg>
+            </span>
+            <div>PagePulse<span class="pp-sub">northpeak.example</span></div>
+          </div>
+          <span class="pp-upgrade">Upgrade</span>
+        </div>
+        <div class="pp-box pp-timer">
+          <div>
+            <div class="pp-time"><span class="dot"></span> 00:12</div>
+            <div class="pp-meta">Every 15s • 4 refreshes</div>
+          </div>
+          <span class="pp-btn-sm">Refresh now</span>
+        </div>
+        <div class="pp-box">
+          <div class="pp-label">Refresh Interval</div>
+          <div class="pp-pills">
+            <span class="pp-pill">5s</span>
+            <span class="pp-pill active">15s</span>
+            <span class="pp-pill">30s</span>
+            <span class="pp-pill">1m</span>
+            <span class="pp-pill">5m</span>
+          </div>
+        </div>
+        <div class="pp-alert">
+          <div><strong>"In stock" spotted</strong><br />Desktop notification + chime sent</div>
+          <strong>ACTIVE</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Everything you need to catch drops, tickets &amp; openings</h2>
+        <p>Built to configure in 5 seconds right from your Chrome toolbar.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-free">Free</span>
+          <h3>Smart Auto-Refresh</h3>
+          <p>Preset or custom intervals, ±15% random jitter, Hard Refresh cache bypass, and automatic pause while typing.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-free">Free</span>
+          <h3>Instant Keyword Alerts</h3>
+          <p>Desktop notifications and audio chimes the moment phrases like "In stock" appear or disappear on the page.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-free">Free</span>
+          <h3>Privacy-First &amp; Local</h3>
+          <p>Only runs on tabs you explicitly start. Page content never leaves your browser and no account is required.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pro">Pro</span>
+          <h3>Visual Element Watch</h3>
+          <p>Point and click on any price, status badge, or button on the page to watch that specific element for changes.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pro">Pro</span>
+          <h3>Discord &amp; Slack Webhooks</h3>
+          <p>Forward instant change alerts straight to your phone via Discord, Slack, or any custom JSON webhook URL.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pro">Pro</span>
+          <h3>Saved Site Profiles</h3>
+          <p>Save your favorite URLs, refresh intervals, and watch rules as 1-click profiles plus custom min/max random delays.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Simple, transparent pricing</h2>
+        <p>Start free forever. Upgrade only when you want visual element monitoring and webhook alerts.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <strong>Free</strong>
+          <div class="price-amt">$0 <span>/ forever</span></div>
+          <ul class="price-list">
+            <li><span class="check">✓</span> Unlimited auto-refresh timers</li>
+            <li><span class="check">✓</span> Keyword appear &amp; disappear alerts</li>
+            <li><span class="check">✓</span> Desktop notifications &amp; audio chime</li>
+            <li><span class="check">✓</span> Light &amp; dark mode</li>
+          </ul>
+          <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-secondary">Get Started Free</a>
+        </div>
+        <div class="price-card featured">
+          <span class="badge">Best Value: $49/yr</span>
+          <strong>PagePulse Pro</strong>
+          <div class="price-amt">$9 <span>/ month</span></div>
+          <ul class="price-list">
+            <li><span class="check">✓</span> Everything in Free</li>
+            <li><span class="check">✓</span> Point-and-Click Element Watch</li>
+            <li><span class="check">✓</span> Discord, Slack &amp; JSON webhooks</li>
+            <li><span class="check">✓</span> Unlimited Saved Profiles &amp; random ranges</li>
+          </ul>
+          <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-primary">Upgrade Inside Extension</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 PagePulse. Built for Chrome.</div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="mailto:usepagepulse@gmail.com">Support: usepagepulse@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
