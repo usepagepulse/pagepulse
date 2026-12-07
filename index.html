@@ -19,7 +19,10 @@
       --border: #e4e4e7;
       --border-strong: #d4d4d8;
       --accent: #0047d1;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
       --green: #15803d;
+      --green-bright: #00d26a;
       --green-bg: #f0fdf4;
       --green-border: #bbf7d0;
     }
@@ -34,8 +37,9 @@
       -webkit-font-smoothing: antialiased;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 
+    /* Navigation */
     header.topbar {
       position: sticky;
       top: 0;
@@ -82,54 +86,73 @@
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background 0.12s ease, border-color 0.12s ease;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
     }
     .btn-primary { background: var(--ink); color: #fff; }
     .btn-primary:hover { background: #27272a; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #0038a8; }
     .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
     .btn-outline:hover { background: var(--surface-subtle); }
 
+    /* Hero with subtle architectural dot grid */
     .hero {
-      padding: 72px 0 64px;
+      padding: 72px 0 68px;
       border-bottom: 1px solid var(--border);
+      background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-position: -10px -10px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 56px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 52px;
       align-items: center;
     }
     .eyebrow {
-      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
       font-weight: 600;
-      color: var(--ink-tertiary);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 14px;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-bright);
     }
     h1 {
-      font-size: clamp(2.1rem, 3.8vw, 2.95rem);
+      font-size: clamp(2.15rem, 3.9vw, 3rem);
       font-weight: 700;
       letter-spacing: -0.035em;
-      line-height: 1.1;
+      line-height: 1.09;
       margin-bottom: 18px;
     }
     .hero-copy p {
       font-size: 1.05rem;
       color: var(--ink-secondary);
-      max-width: 490px;
+      max-width: 500px;
       margin-bottom: 28px;
     }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .hero-note { font-size: 0.8125rem; color: var(--ink-tertiary); }
 
+    /* Interactive Popup Demo Card */
     .demo-frame {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 12px 28px -8px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 14px 32px -10px rgba(0,0,0,0.1);
       padding: 18px;
-      max-width: 370px;
+      max-width: 375px;
+      width: 100%;
       margin-left: auto;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
@@ -183,7 +206,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #00d26a;
+      background: var(--green-bright);
     }
     .df-subtext { font-size: 0.75rem; color: var(--ink-tertiary); }
     .df-label {
@@ -216,7 +239,6 @@
       border-color: var(--accent);
       color: #fff;
     }
-
     .watch-row {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -254,9 +276,37 @@
     }
     .alert-banner.visible { display: block; }
 
-    section.block { padding: 68px 0; border-bottom: 1px solid var(--border); }
+    /* Use-Case Strip */
+    .usecase-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0;
+    }
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .uc-item {
+      border-left: 2px solid var(--border);
+      padding-left: 14px;
+    }
+    .uc-item h3 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .uc-item p {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Generic Section */
+    section.block { padding: 72px 0; border-bottom: 1px solid var(--border); }
     .section-title {
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
       letter-spacing: -0.025em;
       margin-bottom: 8px;
@@ -264,10 +314,153 @@
     .section-sub {
       color: var(--ink-secondary);
       font-size: 0.98rem;
-      max-width: 560px;
+      max-width: 580px;
       margin-bottom: 36px;
     }
 
+    /* Interactive Workflow Showcase */
+    .workflow-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+    .wf-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      padding: 6px;
+      gap: 6px;
+    }
+    .wf-tab {
+      flex: 1;
+      padding: 9px 14px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: left;
+    }
+    .wf-tab.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .wf-panel { display: none; padding: 28px; }
+    .wf-panel.active { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: center; }
+    .wf-copy h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .wf-copy p { font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 16px; }
+    .wf-steps { list-style: none; font-size: 0.84rem; color: var(--ink-secondary); }
+    .wf-steps li { padding: 5px 0; display: flex; gap: 10px; align-items: baseline; }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Mock Browser Viewport inside Workflow */
+    .mock-browser {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .mb-bar {
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mb-dots { display: flex; gap: 5px; }
+    .mb-dots span { width: 8px; height: 8px; border-radius: 50%; background: #d4d4d8; }
+    .mb-addr {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      color: var(--ink-tertiary);
+    }
+    .mb-body { padding: 20px; background: var(--surface); }
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .prod-name { font-weight: 600; font-size: 0.92rem; }
+    .prod-sku { font-size: 0.75rem; color: var(--ink-tertiary); }
+    .dom-target {
+      position: relative;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 2px dashed var(--accent);
+      background: var(--accent-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .dom-tag {
+      position: absolute;
+      top: -20px;
+      right: -2px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.64rem;
+      padding: 1px 6px;
+      border-radius: 4px 4px 0 0;
+      white-space: nowrap;
+    }
+    .dom-target.instock {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .dom-target.instock .dom-tag { background: var(--green); }
+
+    /* Mock Discord Card */
+    .discord-card {
+      background: #1e1f22;
+      color: #f2f3f5;
+      border-radius: 9px;
+      padding: 16px;
+      font-size: 0.82rem;
+    }
+    .dc-header { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+    .dc-bot {
+      background: #5865f2;
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .dc-embed {
+      border-left: 3px solid var(--green-bright);
+      background: #2b2d31;
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+    .dc-embed-title { font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .dc-embed-meta { font-size: 0.75rem; color: #b5bac1; line-height: 1.5; }
+
+    /* Feature Grid */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -291,8 +484,8 @@
       color: var(--ink-secondary);
     }
     .tier-pill.pro {
-      background: #eff6ff;
-      border-color: #bfdbfe;
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
       color: var(--accent);
     }
     .spec-item p {
@@ -300,11 +493,69 @@
       color: var(--ink-secondary);
     }
 
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    .cmp-table th, .cmp-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .cmp-table td:first-child { font-weight: 500; color: var(--ink); }
+    .cmp-table td:nth-child(2) { color: var(--ink); font-weight: 500; background: #fafcff; }
+    .cmp-table td:nth-child(3) { color: var(--ink-tertiary); }
+
+    /* Pricing with Billing Toggle */
+    .billing-toggle {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 28px;
+      gap: 4px;
+    }
+    .bill-opt {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .bill-opt.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .save-tag {
+      color: var(--accent);
+      font-size: 0.74rem;
+      margin-left: 4px;
+    }
+
     .pricing-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
-      max-width: 760px;
+      max-width: 780px;
     }
     .plan {
       background: var(--surface);
@@ -324,7 +575,7 @@
     .plan-name { font-weight: 700; font-size: 1.05rem; }
     .plan-save { font-size: 0.75rem; font-weight: 600; color: var(--accent); }
     .plan-price {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 700;
       letter-spacing: -0.03em;
       margin-bottom: 4px;
@@ -350,6 +601,30 @@
       color: var(--ink-tertiary);
     }
 
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .faq-item h3 {
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .faq-item p {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Privacy Box */
     .privacy-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -360,10 +635,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 24px;
+      margin-top: 40px;
     }
     .privacy-box h3 { font-size: 1.05rem; margin-bottom: 4px; }
     .privacy-box p { font-size: 0.9rem; color: var(--ink-secondary); max-width: 580px; }
 
+    /* Footer */
     footer {
       padding: 36px 0;
       font-size: 0.84rem;
@@ -380,10 +657,14 @@
     .footer-links a { color: var(--ink-secondary); text-decoration: none; }
     .footer-links a:hover { color: var(--ink); text-decoration: underline; }
 
-    @media (max-width: 820px) {
-      .hero-grid, .spec-grid, .pricing-row { grid-template-columns: 1fr; }
-      .demo-frame { margin: 0 auto; width: 100%; }
+    @media (max-width: 860px) {
+      .hero-grid, .spec-grid, .pricing-row, .wf-panel.active, .faq-grid { grid-template-columns: 1fr; }
+      .usecase-grid { grid-template-columns: repeat(2, 1fr); }
+      .demo-frame { margin: 0 auto; }
       .nav-group a.link { display: none; }
+    }
+    @media (max-width: 520px) {
+      .usecase-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -401,6 +682,7 @@
         PagePulse
       </a>
       <div class="nav-group">
+        <a href="#workflow" class="link">How it works</a>
         <a href="#features" class="link">Features</a>
         <a href="#pricing" class="link">Pricing</a>
         <a href="./privacy.html" class="link">Privacy</a>
@@ -410,19 +692,21 @@
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">Chrome Extension • Manifest V3</div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Chrome Extension • Manifest V3</div>
           <h1>Auto-refresh any tab and get alerted when it changes.</h1>
           <p>Monitor restocks, price drops, and status pages directly inside Chrome. Set a timer, watch a keyword or page element, and receive instant desktop or webhook notifications—with zero account setup.</p>
           <div class="hero-cta">
             <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-primary">Install for Chrome — Free</a>
-            <a href="#pricing" class="btn btn-outline">View Pricing</a>
+            <a href="#workflow" class="btn btn-outline">See How It Works</a>
           </div>
-          <div class="hero-note">Runs locally in your browser. Only accesses tabs you explicitly start.</div>
+          <div class="hero-note">Runs 100% locally in your browser. Only accesses tabs you explicitly start.</div>
         </div>
 
+        <!-- Live Interactive Popup Preview -->
         <div class="demo-frame" id="demoCard">
           <div class="df-head">
             <div class="df-brand">
@@ -468,9 +752,116 @@
       </div>
     </section>
 
+    <!-- Use-Case Strip -->
+    <section class="usecase-strip" aria-label="Common use cases">
+      <div class="container usecase-grid">
+        <div class="uc-item">
+          <h3>Product &amp; GPU Restocks</h3>
+          <p>Watch "Add to Cart" buttons with randomized jitter intervals so you beat checkout queues.</p>
+        </div>
+        <div class="uc-item">
+          <h3>Tickets &amp; Appointments</h3>
+          <p>Monitor DMV slots, visa portals, or event releases and wake up to an audio chime.</p>
+        </div>
+        <div class="uc-item">
+          <h3>Price &amp; Listing Changes</h3>
+          <p>Highlight any price tag on a storefront and get a Slack or Discord ping the second it drops.</p>
+        </div>
+        <div class="uc-item">
+          <h3>Live Queues &amp; Status Pages</h3>
+          <p>Keep dispatch boards, Jira queues, and outage dashboards fresh without wearing out F5.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workflow Showcase -->
+    <section class="block" id="workflow">
+      <div class="container">
+        <h2 class="section-title">How PagePulse catches changes</h2>
+        <p class="section-sub">Switch between the two watch modes below to test how PagePulse monitors specific page elements and forwards alerts to your phone.</p>
+
+        <div class="workflow-wrap">
+          <div class="wf-tabs" role="tablist">
+            <button type="button" class="wf-tab active" data-tab="picker">1. Point-and-Click Element Watch</button>
+            <button type="button" class="wf-tab" data-tab="webhook">2. Instant Discord &amp; Slack Webhooks</button>
+          </div>
+
+          <!-- Tab 1: Element Picker -->
+          <div class="wf-panel active" id="panel-picker">
+            <div class="wf-copy">
+              <h3>Target the exact price or stock badge</h3>
+              <p>Full-page keyword checks trigger false alarms whenever related products or footer text update. Visual Element Watch locks onto the exact box you click.</p>
+              <ul class="wf-steps">
+                <li><span class="step-num">01</span> Click <strong>Pick element</strong> inside the PagePulse popup.</li>
+                <li><span class="step-num">02</span> Hover and click any stock status, price, or button on the page.</li>
+                <li><span class="step-num">03</span> Click the dashed badge on the right to simulate a live restock.</li>
+              </ul>
+            </div>
+
+            <div class="mock-browser">
+              <div class="mb-bar">
+                <div class="mb-dots"><span></span><span></span><span></span></div>
+                <div class="mb-addr mono">https://store.example/hardware/gpu-5090</div>
+              </div>
+              <div class="mb-body">
+                <div class="product-row">
+                  <div>
+                    <div class="prod-name">Founders Edition Card</div>
+                    <div class="prod-sku mono">SKU: FE-5090 • $1,999.00</div>
+                  </div>
+                  <button type="button" class="dom-target mono" id="domTargetBtn" title="Click to toggle stock state">
+                    <span class="dom-tag">Watching: .stock-badge</span>
+                    <span id="domTargetText">Sold Out (Click to test)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Discord Webhook -->
+          <div class="wf-panel" id="panel-webhook">
+            <div class="wf-copy">
+              <h3>Get pinged on your phone away from your desk</h3>
+              <p>Paste any Discord channel webhook, Slack incoming webhook, or custom JSON endpoint. PagePulse sends a structured alert with the page title, changed text, and clickable URL.</p>
+              <ul class="wf-steps">
+                <li><span class="step-num">01</span> Paste your webhook URL once in PagePulse Pro settings.</li>
+                <li><span class="step-num">02</span> Verify delivery in 1 second with the built-in <strong>Test</strong> button.</li>
+                <li><span class="step-num">03</span> Receive push notifications on iOS/Android via Discord or Slack.</li>
+              </ul>
+            </div>
+
+            <div class="discord-card">
+              <div class="dc-header">
+                <svg width="28" height="28" viewBox="0 0 128 128" aria-hidden="true">
+                  <rect x="4" y="4" width="120" height="120" rx="28" fill="#0047D1"/>
+                  <path d="M96 66 A32 32 0 1 1 84 40" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="butt"/>
+                  <polygon points="93,23 105,52 75,47" fill="#FFFFFF"/>
+                  <circle cx="64" cy="64" r="11" fill="#00D26A"/>
+                </svg>
+                <div>
+                  <strong style="font-size:0.86rem;">PagePulse Alerts</strong> <span class="dc-bot">APP</span>
+                  <div style="font-size:0.7rem;color:#949ba4;">Today at 9:42 AM</div>
+                </div>
+              </div>
+              <div class="dc-embed">
+                <div class="dc-embed-title">Change detected on store.example</div>
+                <div class="dc-embed-meta">
+                  <div><strong>Rule:</strong> Element <code style="color:#fff;">.stock-badge</code> changed</div>
+                  <div><strong>Previous:</strong> Sold Out</div>
+                  <div><strong>Current:</strong> <span style="color:#00d26a;font-weight:600;">In Stock — Ready to Ship</span></div>
+                  <div style="margin-top:6px;color:#00a8fc;">https://store.example/hardware/gpu-5090</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Specifications -->
     <section class="block" id="features">
       <div class="container">
-        <h2 class="section-title">Built for quick setup, not complex scripts</h2>
+        <h2 class="section-title">Everything included</h2>
         <p class="section-sub">Configure a monitor from your browser toolbar in seconds without writing XPath queries, Regex, or logging into an external dashboard.</p>
 
         <div class="spec-grid">
@@ -507,10 +898,63 @@
       </div>
     </section>
 
+    <!-- Comparison Table -->
+    <section class="block" id="compare">
+      <div class="container">
+        <h2 class="section-title">How PagePulse compares</h2>
+        <p class="section-sub">Designed around modern Manifest V3 privacy standards instead of broad background permissions or mandatory cloud accounts.</p>
+
+        <div class="table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>PagePulse</th>
+                <th>Legacy Auto-Refreshers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Account or signup required</td>
+                <td>No — works immediately on install</td>
+                <td>Often required for alerts or sync</td>
+              </tr>
+              <tr>
+                <td>Browser permission scope</td>
+                <td>Active tab only (zero background snooping)</td>
+                <td>Read &amp; modify data on all websites</td>
+              </tr>
+              <tr>
+                <td>Point-and-click visual element watch</td>
+                <td>Yes (Pro)</td>
+                <td>No — full-page text or raw XPath only</td>
+              </tr>
+              <tr>
+                <td>Discord, Slack &amp; JSON webhooks</td>
+                <td>Native webhook builder + 1-click test</td>
+                <td>Not supported or paid cloud relay</td>
+              </tr>
+              <tr>
+                <td>Pause automatically while typing</td>
+                <td>Built-in (Free)</td>
+                <td>Rarely included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
     <section class="block" id="pricing">
       <div class="container">
-        <h2 class="section-title">Pricing</h2>
-        <p class="section-sub">Core refreshing and keyword alerts are free with no usage limits. Upgrade to Pro for element picking, webhooks, and saved profiles.</p>
+        <h2 class="section-title">Simple, transparent pricing</h2>
+        <p class="section-sub">Core refreshing and keyword alerts are free with no usage limits. Upgrade to Pro for visual element picking, webhooks, and saved profiles.</p>
+
+        <div class="billing-toggle" role="group" aria-label="Billing frequency">
+          <button type="button" class="bill-opt active" data-billing="annual">Annual <span class="save-tag">Save 55%</span></button>
+          <button type="button" class="bill-opt" data-billing="monthly">Monthly</button>
+        </div>
 
         <div class="pricing-row">
           <div class="plan">
@@ -532,9 +976,9 @@
           <div class="plan pro-plan">
             <div class="plan-top">
               <span class="plan-name">PagePulse Pro</span>
-              <span class="plan-save">or $49 / year</span>
+              <span class="plan-save" id="proSubNote">Billed $49/yr</span>
             </div>
-            <div class="plan-price">$9 <span>/ month</span></div>
+            <div class="plan-price" id="proPrice">$4.08 <span>/ month</span></div>
             <p class="plan-desc">For time-sensitive restocks, price tracking, and mobile alerts.</p>
             <ul>
               <li>Everything included in Free</li>
@@ -543,14 +987,33 @@
               <li>Custom min/max random delay ranges</li>
               <li>Unlimited Saved Site Profiles</li>
             </ul>
-            <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-primary">Upgrade Inside Extension</a>
+            <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-accent">Upgrade Inside Extension</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- FAQ & Privacy -->
     <section class="block" style="border-bottom:none;">
       <div class="container">
+        <h2 class="section-title">Frequently asked questions</h2>
+        <p class="section-sub">Quick answers before you install.</p>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Does it work when my computer sleeps?</h3>
+            <p>Like all local Chrome extensions, PagePulse runs while Chrome is open and your computer is awake. Keep your machine awake if monitoring overnight.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I activate Pro without an account?</h3>
+            <p>After upgrading via Stripe inside the extension, your license activates automatically in Chrome—or you can paste your emailed license key on up to 3 browsers.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will sites block me for auto-refreshing?</h3>
+            <p>Enable ±15% random jitter (Free) or set a custom min/max range (Pro) so page reloads happen on natural, human-like intervals rather than exact robotic ticks.</p>
+          </div>
+        </div>
+
         <div class="privacy-box">
           <div>
             <h3>Local-first by design</h3>
@@ -574,6 +1037,7 @@
 
   <script>
     (function () {
+      // Hero live countdown timer
       let selectedSec = 15;
       let remaining = 15;
       const timerText = document.getElementById('timerText');
@@ -617,6 +1081,44 @@
           alertBanner.classList.remove('visible');
           simulateBtn.textContent = 'Simulate keyword match';
         }, 3500);
+      });
+
+      // Workflow Tabs
+      document.querySelectorAll('.wf-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.wf-tab').forEach(function (t) { t.classList.remove('active'); });
+          document.querySelectorAll('.wf-panel').forEach(function (p) { p.classList.remove('active'); });
+          tab.classList.add('active');
+          const target = document.getElementById('panel-' + tab.getAttribute('data-tab'));
+          if (target) target.classList.add('active');
+        });
+      });
+
+      // Interactive DOM Element Picker Target
+      const domTargetBtn = document.getElementById('domTargetBtn');
+      const domTargetText = document.getElementById('domTargetText');
+      let inStock = false;
+      domTargetBtn.addEventListener('click', function () {
+        inStock = !inStock;
+        domTargetBtn.classList.toggle('instock', inStock);
+        domTargetText.textContent = inStock ? 'In Stock! (Alert triggered)' : 'Sold Out (Click to test)';
+      });
+
+      // Pricing Billing Toggle
+      const proPrice = document.getElementById('proPrice');
+      const proSubNote = document.getElementById('proSubNote');
+      document.querySelectorAll('.bill-opt').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          document.querySelectorAll('.bill-opt').forEach(function (o) { o.classList.remove('active'); });
+          opt.classList.add('active');
+          if (opt.getAttribute('data-billing') === 'annual') {
+            proPrice.innerHTML = '$4.08 <span>/ month</span>';
+            proSubNote.textContent = 'Billed $49/yr';
+          } else {
+            proPrice.innerHTML = '$9 <span>/ month</span>';
+            proSubNote.textContent = 'or $49 / year';
+          }
+        });
       });
     })();
   </script>
