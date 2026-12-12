@@ -950,10 +950,10 @@
     <section class="block" id="pricing">
       <div class="container">
         <h2 class="section-title">Simple, transparent pricing</h2>
-        <p class="section-sub">Core refreshing and keyword alerts are free with no usage limits. Upgrade to Pro for visual element picking, webhooks, and saved profiles.</p>
+        <p class="section-sub">Core refreshing and keyword alerts are free with no usage limits. Upgrade to Pro for visual element picking, webhooks, and saved profiles, or try Pro free for 7 days.</p>
 
         <div class="billing-toggle" role="group" aria-label="Billing frequency">
-          <button type="button" class="bill-opt active" data-billing="annual">Annual <span class="save-tag">Save 55%</span></button>
+          <button type="button" class="bill-opt active" data-billing="annual">Annual <span class="save-tag">Save 27%</span></button>
           <button type="button" class="bill-opt" data-billing="monthly">Monthly</button>
         </div>
 
@@ -977,18 +977,19 @@
           <div class="plan pro-plan">
             <div class="plan-top">
               <span class="plan-name">PagePulse Pro</span>
-              <span class="plan-save" id="proSubNote">Billed $49/yr</span>
+              <span class="plan-save" id="proSubNote">Billed $35/yr</span>
             </div>
-            <div class="plan-price" id="proPrice">$4.08 <span>/ month</span></div>
+            <div class="plan-price" id="proPrice">$2.92 <span>/ month</span></div>
             <p class="plan-desc">For time-sensitive restocks, price tracking, and mobile alerts.</p>
             <ul>
+              <li>7-day free trial of every Pro feature</li>
               <li>Everything included in Free</li>
               <li>Visual point-and-click Element Watch</li>
               <li>Discord, Slack &amp; JSON webhook alerts</li>
               <li>Custom min/max random delay ranges</li>
               <li>Unlimited Saved Site Profiles</li>
             </ul>
-            <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-accent">Upgrade Inside Extension</a>
+            <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="btn btn-accent">Start 7-Day Free Trial</a>
           </div>
         </div>
       </div>
@@ -1007,7 +1008,7 @@
           </div>
           <div class="faq-item">
             <h3>How do I activate Pro without an account?</h3>
-            <p>After upgrading via Stripe inside the extension, your license activates automatically in Chrome—or you can paste your emailed license key on up to 3 browsers.</p>
+            <p>Start a 7-day free trial or upgrade via Stripe inside the extension, and Pro activates automatically in Chrome—or you can paste your emailed license key on up to 3 browsers. Nothing is charged when the trial ends; Pro features simply pause until you upgrade.</p>
           </div>
           <div class="faq-item">
             <h3>Will sites block me for auto-refreshing?</h3>
@@ -1113,11 +1114,11 @@
           document.querySelectorAll('.bill-opt').forEach(function (o) { o.classList.remove('active'); });
           opt.classList.add('active');
           if (opt.getAttribute('data-billing') === 'annual') {
-            proPrice.innerHTML = '$4.08 <span>/ month</span>';
-            proSubNote.textContent = 'Billed $49/yr';
+            proPrice.innerHTML = '$2.92 <span>/ month</span>';
+            proSubNote.textContent = 'Billed $35/yr';
           } else {
-            proPrice.innerHTML = '$9 <span>/ month</span>';
-            proSubNote.textContent = 'or $49 / year';
+            proPrice.innerHTML = '$3.99 <span>/ month</span>';
+            proSubNote.textContent = 'or $35 / year';
           }
         });
       });
